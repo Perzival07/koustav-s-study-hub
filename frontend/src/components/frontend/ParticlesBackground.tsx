@@ -1,87 +1,56 @@
-import { useCallback } from "react";
-import Particles from "react-tsparticles";
+import { useCallback, useEffect, useState } from "react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadFull } from "tsparticles";
-import type { Container, Engine } from "tsparticles-engine";
+import type { Container } from "@tsparticles/engine";
 
 const ParticlesBackground = () => {
-  const particlesInit = useCallback(async (engine: Engine) => {
-    await loadFull(engine);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    void initParticlesEngine(async (engine) => {
+      await loadFull(engine);
+    }).then(() => setReady(true));
   }, []);
 
-  const particlesLoaded = useCallback(async (container?: Container) => {
-    // Keep for debugging; remove if you don't want console logs.
-    // console.log("Particles loaded", container);
+  const particlesLoaded = useCallback(async (_container?: Container) => {
+    // Optional: console.log("Particles loaded", _container);
   }, []);
+
+  if (!ready) return null;
 
   return (
     <Particles
       id="tsparticles"
-      init={particlesInit}
-      loaded={particlesLoaded}
+      particlesLoaded={particlesLoaded}
       options={{
-        background: {
-          color: { value: "transparent" },
-        },
+        background: { color: { value: "transparent" } },
         fpsLimit: 120,
         interactivity: {
           events: {
-            onClick: {
-              enable: true,
-              mode: "push",
-            },
-            onHover: {
-              enable: true,
-              mode: "repulse",
-            },
+            onClick: { enable: true, mode: "push" },
+            onHover: { enable: true, mode: "repulse" },
             resize: true,
           },
           modes: {
-            push: {
-              quantity: 4,
-            },
-            repulse: {
-              distance: 200,
-              duration: 0.4,
-            },
+            push: { quantity: 4 },
+            repulse: { distance: 200, duration: 0.4 },
           },
         },
         particles: {
-          color: {
-            value: "#00fff0",
-          },
-          links: {
-            color: "#ffffff",
-            distance: 150,
-            enable: false,
-            opacity: 0.4,
-            width: 1,
-          },
+          color: { value: "#00fff0" },
+          links: { color: "#ffffff", distance: 150, enable: false, opacity: 0.4, width: 1 },
           move: {
             direction: "none",
             enable: true,
-            outModes: {
-              default: "out",
-            },
+            outModes: { default: "out" },
             random: false,
             speed: 6,
             straight: false,
           },
-          number: {
-            density: {
-              enable: true,
-              area: 600,
-            },
-            value: 180,
-          },
-          opacity: {
-            value: 0.85,
-          },
-          shape: {
-            type: "circle",
-          },
-          size: {
-            value: { min: 2, max: 5 },
-          },
+          number: { density: { enable: true, area: 600 }, value: 180 },
+          opacity: { value: 0.85 },
+          shape: { type: "circle" },
+          size: { value: { min: 2, max: 5 } },
         },
         detectRetina: true,
       }}
@@ -91,4 +60,3 @@ const ParticlesBackground = () => {
 };
 
 export default ParticlesBackground;
-
