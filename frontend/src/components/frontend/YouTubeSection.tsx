@@ -13,7 +13,7 @@ const YouTubeSection = () => {
 
   const channelUrl = "https://www.youtube.com/@ClassesbyKoustav";
   const channelHandle = "@ClassesbyKoustav";
-  const API_BASE_URL = "http://localhost:8000"; // Or "http://127.0.0.1:8000"
+  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
   useEffect(() => {
     const fetchYouTubeData = async () => {

@@ -11,6 +11,8 @@ interface Batch {
   teacher?: { username: string };
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const Dashboard = () => {
   const { token, user, logout } = useAuth();
   const [batches, setBatches] = useState<Batch[]>([]);
@@ -19,7 +21,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchBatches = async () => {
       if (!token) return;
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches`, {
+      const res = await fetch(`${API_BASE_URL}/batches`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {

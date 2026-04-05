@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const ManageStudents = () => {
   const { id } = useParams();
   const { token } = useAuth();
@@ -16,7 +18,7 @@ const ManageStudents = () => {
       if (!token) return;
       try {
         // Get batch details (includes enrolled students)
-        const batchRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches/${id}`, {
+        const batchRes = await fetch(`${API_BASE_URL}/batches/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!batchRes.ok) throw new Error('Failed to fetch batch');
@@ -24,7 +26,7 @@ const ManageStudents = () => {
         setStudents(batch.members || []);
 
         // Fetch all students (only if admin or teacher)
-        const usersRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/users/`, {
+        const usersRes = await fetch(`${API_BASE_URL}/users/`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (usersRes.ok) {
@@ -44,7 +46,7 @@ const ManageStudents = () => {
     e.preventDefault();
     if (!selectedStudentId) return;
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches/${id}/enroll`, {
+      const res = await fetch(`${API_BASE_URL}/batches/${id}/enroll`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -54,7 +56,7 @@ const ManageStudents = () => {
       });
       if (!res.ok) throw new Error('Enrollment failed');
       // Refresh list
-      const batchRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches/${id}`, {
+      const batchRes = await fetch(`${API_BASE_URL}/batches/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const batch = await batchRes.json();

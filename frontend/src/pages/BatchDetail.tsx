@@ -17,6 +17,8 @@ interface Student {
   email: string;
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const BatchDetail = () => {
   const { id } = useParams();
   const { token, user } = useAuth();
@@ -30,7 +32,7 @@ const BatchDetail = () => {
     const fetchData = async () => {
       if (!token) return;
       try {
-        const batchRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches/${id}`, {
+        const batchRes = await fetch(`${API_BASE_URL}/batches/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!batchRes.ok) {
@@ -55,7 +57,7 @@ const BatchDetail = () => {
     const formData = new FormData(e.currentTarget);
     formData.append('batch_id', id!);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/materials/upload`, {
+      const res = await fetch(`${API_BASE_URL}/materials/upload`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -130,7 +132,7 @@ const BatchDetail = () => {
               {m.description && <p className="text-muted-foreground mt-2 line-clamp-2 text-sm">{m.description}</p>}
               <div className="mt-4 flex justify-between items-center">
                 <a
-                  href={`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/${m.file_path}`}
+                  href={`${API_BASE_URL}/${m.file_path}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-500 font-medium hover:underline text-sm"

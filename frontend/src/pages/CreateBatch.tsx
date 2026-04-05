@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const CreateBatch = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -13,7 +15,7 @@ const CreateBatch = () => {
     e.preventDefault();
     if (!user) return;
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/batches`, {
+      const res = await fetch(`${API_BASE_URL}/batches`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
